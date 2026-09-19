@@ -16,8 +16,25 @@ namespace ObjectOrientedPractics.Model
             get { return _fullname; }
             set
             {
-                ValueValidator.AssertStringOnLenght(vakue, , );
+                ValueValidator.AssertStringOnLenght(value, 200, nameof(FullName));
+                _fullname = value;
             }
+        }
+        public string Address
+        {
+            get { return _address; }
+            set
+            {
+                ValueValidator.AssertStringOnLenght(_address, 500, nameof(Address));
+                _address = value;
+            }
+        }
+
+        public Customer(string fullname, string address)
+        {
+            _id = IdGenerator.GetNextId();
+            fullname = FullName;
+            address = Address;
         }
     }
 }
