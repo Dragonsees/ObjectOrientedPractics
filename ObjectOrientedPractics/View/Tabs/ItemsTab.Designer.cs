@@ -226,6 +226,7 @@
             // 
             IdTextBox.Location = new Point(55, 47);
             IdTextBox.Name = "IdTextBox";
+            IdTextBox.ReadOnly = true;
             IdTextBox.Size = new Size(100, 23);
             IdTextBox.TabIndex = 0;
             // 
