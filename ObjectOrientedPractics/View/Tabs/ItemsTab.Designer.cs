@@ -95,6 +95,7 @@
             ItemsListBox.Name = "ItemsListBox";
             ItemsListBox.Size = new Size(308, 499);
             ItemsListBox.TabIndex = 1;
+            ItemsListBox.SelectedValueChanged += ItemsListBox_SelectedIndexChanged;
             // 
             // tableLayoutPanel2
             // 
@@ -122,6 +123,7 @@
             AddButten.TabIndex = 0;
             AddButten.Text = "Add";
             AddButten.UseVisualStyleBackColor = true;
+            AddButten.Click += AddButton_Click;
             // 
             // RemoveButten
             // 
@@ -132,6 +134,7 @@
             RemoveButten.TabIndex = 1;
             RemoveButten.Text = "Remove";
             RemoveButten.UseVisualStyleBackColor = true;
+            RemoveButten.Click += RemoveButton_Click;
             // 
             // panel2
             // 

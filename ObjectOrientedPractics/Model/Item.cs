@@ -41,11 +41,12 @@ namespace ObjectOrientedPractics.Model
                 {
                     throw new ArgumentException("Стоимость должна быть от 0 до 100000");
                 }
+                _cost = value;
             }
         }
         public Item(string name, string info, double cost)
         {
-            _id = IdGenerator.GetNextId();
+            _id = IdGenerator.GetNexItemtId();
             Name = name;
             Info = info;
             Cost = cost;

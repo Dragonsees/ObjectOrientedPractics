@@ -104,8 +104,8 @@ namespace ObjectOrientedPractics.View.Tabs
             _currentCustomer = _customers[index];
 
             IDTextBox.Text = _currentCustomer.Id.ToString();
-            FullNameTextBox.Text = _currentCustomer.FullName.ToString();
-            AddressTextBox.Text = _currentCustomer.Address.ToString();
+            FullNameTextBox.Text = _currentCustomer.FullName;
+            AddressTextBox.Text = _currentCustomer.Address;
 
             FullNameTextBox.BackColor = Color.White;
             AddressTextBox.BackColor = Color.White;

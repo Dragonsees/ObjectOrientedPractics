@@ -8,7 +8,7 @@ namespace ObjectOrientedPractics.Services
     {
         public static void AssertStringOnLenght(string value, int maxLenght, string propertyName)
         {
-            if (string.IsNullOrEmpty(value) || value.Length < maxLenght)
+            if (string.IsNullOrEmpty(value) || value.Length > maxLenght)
             {
                 throw new ArgumentNullException($"{propertyName} должно быть меньше {maxLenght}");
             }
