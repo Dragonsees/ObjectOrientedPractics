@@ -34,12 +34,10 @@ namespace ObjectOrientedPractics.View.Tabs
         private void AddButton_Click(object sender, EventArgs e)
         {
 
-            // Сброс подсветки перед новой проверкой
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
 
-            // Проверка Cost на уровне UI (парсинг)
             if (!double.TryParse(CostTextBox.Text, out double cost))
             {
                 CostTextBox.BackColor = Color.Red;
@@ -55,14 +53,12 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 if (_currentItem == null)
                 {
-                    // Создание — ValueValidator внутри свойств проверит всё сам
                     Item newItem = new Item(name, info, cost);
                     _items.Add(newItem);
                     UpdateListBox(_items.Count - 1);
                 }
                 else
                 {
-                    // Редактирование — тоже через свойства
                     _currentItem.Name = name;
                     _currentItem.Info = info;
                     _currentItem.Cost = cost;
@@ -73,7 +69,6 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch (ArgumentException ex)
             {
-                // ValueValidator бросил исключение — подсвечиваем виновника
                 if (ex.Message.Contains(nameof(Item.Name)))
                     NameTextBox.BackColor = Color.Red;
                 if (ex.Message.Contains(nameof(Item.Info)))

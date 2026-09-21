@@ -46,10 +46,10 @@ namespace ObjectOrientedPractics.Model
         }
         public Item(string name, string info, double cost)
         {
-            _id = IdGenerator.GetNexItemtId();
             Name = name;
             Info = info;
             Cost = cost;
+            _id = IdGenerator.GetNexItemtId();
         }
     }
 }

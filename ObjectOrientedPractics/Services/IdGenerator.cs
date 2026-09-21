@@ -14,7 +14,6 @@ namespace ObjectOrientedPractics.Services
         }
         public static int GetNexItemtId()
         {
-
             return ++_idCounter;
         }
     }
