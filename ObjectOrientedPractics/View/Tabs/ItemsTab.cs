@@ -11,14 +11,35 @@ using ObjectOrientedPractics.Model;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
+    /// <summary>
+    /// Пользовательский элемент управления для работы со списком товаров.
+    /// Позволяет добавлять, редактировать и удалять товары.
+    /// </summary>
     public partial class ItemsTab : UserControl
     {
+        /// <summary>
+        /// Список товаров.
+        /// </summary>
         private List<Item> _items = new List<Item>();
+        /// <summary>
+        /// Текущий выбранный товар (для редактирования).
+        /// Если <c>null</c>, значит добавляется новый товар.
+        /// </summary>
         private Item _currentItem = null;
+        /// <summary>
+        /// Инициализирует новый экземпляр класса <see cref="ItemsTab"/>.
+        /// </summary>
         public ItemsTab()
         {
             InitializeComponent();
         }
+        /// <summary>
+        /// Обновляет список товаров в <see cref="ItemsListBox"/>.
+        /// </summary>
+        /// <param name="selectedIndex">
+        /// Индекс элемента, который должен быть выбран после обновления.
+        /// Значение по умолчанию -1 означает, что выделение не устанавливается.
+        /// </param>
         private void UpdateListBox(int selectedIndex = -1)
         {
             ItemsListBox.Items.Clear();
@@ -31,6 +52,14 @@ namespace ObjectOrientedPractics.View.Tabs
                 ItemsListBox.SelectedIndex = selectedIndex;
             }
         }
+        /// <summary>
+        /// Обработчик нажатия кнопки добавления/сохранения товара.
+        /// Если <see cref="_currentItem"/> равен <c>null</c>, добавляется новый товар,
+        /// иначе обновляются данные текущего товара.
+        /// Также проверяет корректность ввода стоимости.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
         private void AddButton_Click(object sender, EventArgs e)
         {
 
@@ -80,6 +109,12 @@ namespace ObjectOrientedPractics.View.Tabs
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        /// <summary>
+        /// Обработчик нажатия кнопки удаления товара.
+        /// Удаляет выбранный товар из списка.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
         private void RemoveButton_Click(Object sender, EventArgs e)
         {
             int index = ItemsListBox.SelectedIndex;
@@ -94,6 +129,9 @@ namespace ObjectOrientedPractics.View.Tabs
             UpdateListBox();
             ClearInputs();
         }
+        /// <summary>
+        /// Очищает поля ввода и сбрасывает состояние редактирования.
+        /// </summary>
         private void ClearInputs()
         {
             IdTextBox.Clear();
@@ -109,7 +147,12 @@ namespace ObjectOrientedPractics.View.Tabs
             ItemsListBox.SelectedIndex = -1;
             _currentItem = null;
         }
-
+        /// <summary>
+        /// Обработчик изменения выбранного элемента в списке товаров.
+        /// Загружает данные выбранного товара в поля ввода для редактирования.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
         private void ItemsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ItemsListBox.SelectedIndex == -1)
@@ -128,42 +171,6 @@ namespace ObjectOrientedPractics.View.Tabs
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
-        }
-
-        private void CostTextBox_TextChanged(object sender, EventArgs e)
-        {
-            if (double.TryParse(CostTextBox.Text, out double cost) && cost >= 0 && cost <= 100000)
-            {
-                CostTextBox.BackColor = Color.White;
-            }
-            else
-            {
-                CostTextBox.BackColor = Color.Red;
-            }
-        }
-
-        private void NameTextBox_TextChanged(object sender, EventArgs e)
-        {
-            if (!string.IsNullOrWhiteSpace(NameTextBox.Text) && NameTextBox.Text.Length <= 200)
-            {
-                NameTextBox.BackColor = Color.White;
-            }
-            else
-            {
-                NameTextBox.BackColor = Color.Red;
-            }
-        }
-
-        private void DescriptionTextBox_TextChanged(object sender, EventArgs e)
-        {
-            if (!string.IsNullOrWhiteSpace(InfoTextBox.Text) && InfoTextBox.Text.Length <= 1000)
-            {
-                InfoTextBox.BackColor = Color.White;
-            }
-            else
-            {
-                InfoTextBox.BackColor = Color.Red;
-            }
         }
     }
 }

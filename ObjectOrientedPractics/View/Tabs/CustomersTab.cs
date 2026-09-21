@@ -10,14 +10,35 @@ using System.Windows.Forms;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
+    /// <summary>
+    /// Пользовательский элемент управления для работы со списком клиентов.
+    /// Позволяет добавлять, редактировать и удалять клиентов.
+    /// </summary>
     public partial class CustomersTab : UserControl
     {
+        /// <summary>
+        /// Список клиентов.
+        /// </summary>
         private List<Customer> _customers = new List<Customer>();
+        /// <summary>
+        /// Текущий выбранный клиент (для редактирования).
+        /// Если <c>null</c>, значит добавляется новый клиент.
+        /// </summary>
         private Customer _currentCustomer = null;
+        /// <summary>
+        /// Инициализирует новый экземпляр класса <see cref="CustomersTab"/>.
+        /// </summary>
         public CustomersTab()
         {
             InitializeComponent();
         }
+        /// <summary>
+        /// Обновляет список клиентов в <see cref="CustomersListBox"/>.
+        /// </summary>
+        /// <param name="selectedIndex">
+        /// Индекс элемента, который должен быть выбран после обновления.
+        /// Значение по умолчанию -1 означает, что выделение не устанавливается.
+        /// </param>
         private void UpdateListBox(int selectedIndex = -1)
         {
             CustomersListBox.Items.Clear();
@@ -30,6 +51,9 @@ namespace ObjectOrientedPractics.View.Tabs
                 CustomersListBox.SelectedIndex = selectedIndex;
             }
         }
+        /// <summary>
+        /// Очищает поля ввода и сбрасывает состояние редактирования.
+        /// </summary>
         private void ClearInputs()
         {
             IDTextBox.Clear();
@@ -42,6 +66,13 @@ namespace ObjectOrientedPractics.View.Tabs
             CustomersListBox.SelectedIndex = -1;
             _currentCustomer = null;
         }
+        /// <summary>
+        /// Обработчик нажатия кнопки добавления/сохранения клиента.
+        /// Если <see cref="_currentCustomer"/> равен <c>null</c>, добавляется новый клиент,
+        /// иначе обновляются данные текущего клиента.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
         private void AddButton_Click(object sender, EventArgs e)
         {
             FullNameTextBox.BackColor = Color.White;
@@ -81,6 +112,12 @@ namespace ObjectOrientedPractics.View.Tabs
                 MessageBox.Show(ex.Message, "Ошибка валидации", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        /// <summary>
+        /// Обработчик нажатия кнопки удаления клиента.
+        /// Удаляет выбранного клиента из списка.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
         private void RemoveButtonClick(object sender, EventArgs e)
         {
             int index = CustomersListBox.SelectedIndex;
@@ -93,6 +130,12 @@ namespace ObjectOrientedPractics.View.Tabs
             UpdateListBox();
             ClearInputs();
         }
+        /// <summary>
+        /// Обработчик изменения выбранного элемента в списке клиентов.
+        /// Загружает данные выбранного клиента в поля ввода для редактирования.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
         private void CustomersListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (CustomersListBox.SelectedIndex == -1)
