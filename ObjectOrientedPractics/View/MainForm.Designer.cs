@@ -28,85 +28,163 @@
         /// </summary>
         private void InitializeComponent()
         {
-            tabControl1 = new TabControl();
+            MainTabControl = new TabControl();
             tabPage1 = new TabPage();
-            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
+            ItemsTab = new ObjectOrientedPractics.View.Tabs.ItemsTab();
             tabPage2 = new TabPage();
-            customersTab1 = new ObjectOrientedPractics.View.Tabs.CustomersTab();
-            tabControl1.SuspendLayout();
+            CustomersTab = new ObjectOrientedPractics.View.Tabs.CustomersTab();
+            CartsTabPage = new TabPage();
+            CartsTab = new ObjectOrientedPractics.View.Controls.CartsTab();
+            OrdersTabPage = new TabPage();
+            OrdersTab = new ObjectOrientedPractics.View.Tabs.OrdersTab();
+            tabPage3 = new TabPage();
+            PriorityOrdersTab = new ObjectOrientedPractics.View.Tabs.PriorityOrdersTab();
+            MainTabControl.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
+            CartsTabPage.SuspendLayout();
+            OrdersTabPage.SuspendLayout();
+            tabPage3.SuspendLayout();
             SuspendLayout();
             // 
-            // tabControl1
+            // MainTabControl
             // 
-            tabControl1.Controls.Add(tabPage1);
-            tabControl1.Controls.Add(tabPage2);
-            tabControl1.Dock = DockStyle.Fill;
-            tabControl1.Location = new Point(0, 0);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(798, 701);
-            tabControl1.TabIndex = 0;
+            MainTabControl.Controls.Add(tabPage1);
+            MainTabControl.Controls.Add(tabPage2);
+            MainTabControl.Controls.Add(CartsTabPage);
+            MainTabControl.Controls.Add(OrdersTabPage);
+            MainTabControl.Controls.Add(tabPage3);
+            MainTabControl.Dock = DockStyle.Fill;
+            MainTabControl.Location = new Point(0, 0);
+            MainTabControl.Name = "MainTabControl";
+            MainTabControl.SelectedIndex = 0;
+            MainTabControl.Size = new Size(813, 701);
+            MainTabControl.TabIndex = 0;
             // 
             // tabPage1
             // 
-            tabPage1.Controls.Add(itemsTab1);
+            tabPage1.Controls.Add(ItemsTab);
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(790, 673);
+            tabPage1.Size = new Size(805, 673);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Items";
             tabPage1.UseVisualStyleBackColor = true;
             // 
-            // itemsTab1
+            // ItemsTab
             // 
-            itemsTab1.Dock = DockStyle.Fill;
-            itemsTab1.Location = new Point(3, 3);
-            itemsTab1.Name = "itemsTab1";
-            itemsTab1.Size = new Size(784, 667);
-            itemsTab1.TabIndex = 0;
+            ItemsTab.Dock = DockStyle.Fill;
+            ItemsTab.Location = new Point(3, 3);
+            ItemsTab.Name = "ItemsTab";
+            ItemsTab.Size = new Size(799, 667);
+            ItemsTab.TabIndex = 0;
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(customersTab1);
+            tabPage2.Controls.Add(CustomersTab);
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(790, 673);
+            tabPage2.Size = new Size(805, 673);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Customers";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // customersTab1
+            // CustomersTab
             // 
-            customersTab1.Dock = DockStyle.Fill;
-            customersTab1.Location = new Point(3, 3);
-            customersTab1.Name = "customersTab1";
-            customersTab1.Size = new Size(784, 667);
-            customersTab1.TabIndex = 0;
+            CustomersTab.Dock = DockStyle.Fill;
+            CustomersTab.Location = new Point(3, 3);
+            CustomersTab.Name = "CustomersTab";
+            CustomersTab.Size = new Size(799, 667);
+            CustomersTab.TabIndex = 0;
+            // 
+            // CartsTabPage
+            // 
+            CartsTabPage.Controls.Add(CartsTab);
+            CartsTabPage.Location = new Point(4, 24);
+            CartsTabPage.Name = "CartsTabPage";
+            CartsTabPage.Padding = new Padding(3);
+            CartsTabPage.Size = new Size(805, 673);
+            CartsTabPage.TabIndex = 2;
+            CartsTabPage.Text = "Carts";
+            CartsTabPage.UseVisualStyleBackColor = true;
+            // 
+            // CartsTab
+            // 
+            CartsTab.Dock = DockStyle.Fill;
+            CartsTab.Location = new Point(3, 3);
+            CartsTab.Name = "CartsTab";
+            CartsTab.Size = new Size(799, 667);
+            CartsTab.TabIndex = 0;
+            // 
+            // OrdersTabPage
+            // 
+            OrdersTabPage.Controls.Add(OrdersTab);
+            OrdersTabPage.Location = new Point(4, 24);
+            OrdersTabPage.Name = "OrdersTabPage";
+            OrdersTabPage.Padding = new Padding(3);
+            OrdersTabPage.Size = new Size(805, 673);
+            OrdersTabPage.TabIndex = 3;
+            OrdersTabPage.Text = "Orders";
+            OrdersTabPage.UseVisualStyleBackColor = true;
+            // 
+            // OrdersTab
+            // 
+            OrdersTab.Dock = DockStyle.Fill;
+            OrdersTab.Location = new Point(3, 3);
+            OrdersTab.Name = "OrdersTab";
+            OrdersTab.Size = new Size(799, 667);
+            OrdersTab.TabIndex = 0;
+            // 
+            // tabPage3
+            // 
+            tabPage3.Controls.Add(PriorityOrdersTab);
+            tabPage3.Location = new Point(4, 24);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3);
+            tabPage3.Size = new Size(805, 673);
+            tabPage3.TabIndex = 4;
+            tabPage3.Text = "Priority Order";
+            tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // PriorityOrdersTab
+            // 
+            PriorityOrdersTab.Dock = DockStyle.Fill;
+            PriorityOrdersTab.Location = new Point(3, 3);
+            PriorityOrdersTab.Name = "PriorityOrdersTab";
+            PriorityOrdersTab.Size = new Size(799, 667);
+            PriorityOrdersTab.TabIndex = 0;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(798, 701);
-            Controls.Add(tabControl1);
+            ClientSize = new Size(813, 701);
+            Controls.Add(MainTabControl);
             Name = "MainForm";
-            Text = "Form1";
-            tabControl1.ResumeLayout(false);
+            Text = "Object Oriented Practics";
+            MainTabControl.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
+            CartsTabPage.ResumeLayout(false);
+            OrdersTabPage.ResumeLayout(false);
+            tabPage3.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
-        private TabControl tabControl1;
+        private TabControl MainTabControl;
         private TabPage tabPage1;
-        private View.Tabs.ItemsTab itemsTab1;
+        private View.Tabs.ItemsTab ItemsTab;
         private TabPage tabPage2;
-        private View.Tabs.CustomersTab customersTab1;
+        private View.Tabs.CustomersTab CustomersTab;
+        private TabPage CartsTabPage;
+        private TabPage OrdersTabPage;
+        private View.Controls.CartsTab CartsTab;
+        private View.Tabs.OrdersTab OrdersTab;
+        private TabPage tabPage3;
+        private View.Tabs.PriorityOrdersTab PriorityOrdersTab;
     }
 }

@@ -13,11 +13,12 @@ namespace ObjectOrientedPractics.Services
         /// <summary>
         /// Счётчик идентификаторов товаров.
         /// </summary>
-        private static int _idCounter = 0;
+        private static int _itemIdCounter = 0;
         /// <summary>
         /// Счётчик идентификаторов клиентов.
         /// </summary>
         private static int _customerIdCounter = 0;
+        private static int _orderIdCounter = 0;
         /// <summary>
         /// Возвращает следующий уникальный идентификатор для клиента.
         /// </summary>
@@ -32,7 +33,12 @@ namespace ObjectOrientedPractics.Services
         /// <returns>Новый уникальный идентификатор товара (целое число).</returns>
         public static int GetNexItemtId()
         {
-            return ++_idCounter;
+            return ++_itemIdCounter;
+        }
+        /// <summary>Возвращает следующий Id заказа.</summary>
+        public static int GetNextOrderId()
+        {
+            return ++_orderIdCounter;
         }
     }
 }

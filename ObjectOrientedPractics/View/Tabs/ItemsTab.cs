@@ -1,44 +1,67 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Globalization;
 using System.Windows.Forms;
 using ObjectOrientedPractics.Model;
+using System.ComponentModel;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
     /// <summary>
-    /// Пользовательский элемент управления для работы со списком товаров.
-    /// Позволяет добавлять, редактировать и удалять товары.
+    /// Пользовательский элемент управления для работы с товарами.
     /// </summary>
+    /// <remarks>
+    /// Позволяет добавлять, редактировать и удалять товары,
+    /// а также отображать их список.
+    /// </remarks>
     public partial class ItemsTab : UserControl
     {
         /// <summary>
         /// Список товаров.
         /// </summary>
         private List<Item> _items = new List<Item>();
+
         /// <summary>
-        /// Текущий выбранный товар (для редактирования).
-        /// Если <c>null</c>, значит добавляется новый товар.
+        /// Текущий выбранный товар.
         /// </summary>
+        /// <remarks>
+        /// Равен <c>null</c>, если в списке ничего не выбрано.
+        /// </remarks>
         private Item _currentItem = null;
+
         /// <summary>
-        /// Инициализирует новый экземпляр класса <see cref="ItemsTab"/>.
+        /// Возвращает и задаёт список товаров вкладки.
+        /// </summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public List<Item> Items
+        {
+            get { return _items; }
+            set
+            {
+                _items = value;
+                UpdateListBox();
+            }
+        }
+
+        /// <summary>
+        /// Создаёт экземпляр класса <see cref="ItemsTab"/>.
         /// </summary>
         public ItemsTab()
         {
             InitializeComponent();
+
+            // Заполняем ComboBox значениями перечисления Category
+            CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
+
         }
+
         /// <summary>
-        /// Обновляет список товаров в <see cref="ItemsListBox"/>.
+        /// Обновляет содержимое списка товаров.
         /// </summary>
         /// <param name="selectedIndex">
-        /// Индекс элемента, который должен быть выбран после обновления.
-        /// Значение по умолчанию -1 означает, что выделение не устанавливается.
+        /// Индекс элемента, который нужно выделить после обновления.
+        /// Значение <c>-1</c> означает, что выделять ничего не нужно.
         /// </param>
         private void UpdateListBox(int selectedIndex = -1)
         {
@@ -52,45 +75,90 @@ namespace ObjectOrientedPractics.View.Tabs
                 ItemsListBox.SelectedIndex = selectedIndex;
             }
         }
+
         /// <summary>
-        /// Обработчик нажатия кнопки добавления/сохранения товара.
-        /// Если <see cref="_currentItem"/> равен <c>null</c>, добавляется новый товар,
-        /// иначе обновляются данные текущего товара.
-        /// Также проверяет корректность ввода стоимости.
+        /// Очищает поля ввода и сбрасывает текущий выбранный элемент.
+        /// </summary>
+        private void ClearInputs()
+        {
+            // Сначала обнуляем ссылку на текущий товар,
+            // чтобы обработчик ComboBox сразу вышел по проверке null
+            _currentItem = null;
+
+            IdTextBox.Clear();
+            CostTextBox.Clear();
+            NameTextBox.Clear();
+            InfoTextBox.Clear();
+
+            // Сбрасываем ComboBox в первый элемент перечисления
+            CategoryComboBox.SelectedIndex = 0;
+
+            // Сбрасываем подсветку
+            IdTextBox.BackColor = Color.White;
+            CostTextBox.BackColor = Color.White;
+            NameTextBox.BackColor = Color.White;
+            InfoTextBox.BackColor = Color.White;
+
+            // Сбрасываем выделение в ListBox
+            ItemsListBox.SelectedIndex = -1;
+        }
+
+        /// <summary>
+        /// Обработчик нажатия кнопки <c>Add</c>.
+        /// Создаёт новый товар или сохраняет изменения существующего.
         /// </summary>
         /// <param name="sender">Источник события.</param>
         /// <param name="e">Аргументы события.</param>
         private void AddButton_Click(object sender, EventArgs e)
         {
-
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
 
-            if (!double.TryParse(CostTextBox.Text, out double cost))
+            // Парсинг стоимости (точка или запятая)
+            double cost;
+            if (!double.TryParse(CostTextBox.Text, out cost))
             {
-                CostTextBox.BackColor = Color.Red;
-                MessageBox.Show("Cost должен быть числом.",
+                if (!double.TryParse(CostTextBox.Text,
+                        NumberStyles.Any,
+                        CultureInfo.InvariantCulture,
+                        out cost))
+                {
+                    CostTextBox.BackColor = Color.Red;
+                    MessageBox.Show($"\"{CostTextBox.Text}\" — не число. Введите стоимость цифрами.",
+                        "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+
+            // Проверка категории
+            if (CategoryComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Выберите категорию товара.",
                     "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             string name = NameTextBox.Text;
             string info = InfoTextBox.Text;
+            Category category = (Category)CategoryComboBox.SelectedItem;
 
             try
             {
                 if (_currentItem == null)
                 {
-                    Item newItem = new Item(name, info, cost);
+                    // Создание нового товара
+                    Item newItem = new Item(name, info, cost, category);
                     _items.Add(newItem);
                     UpdateListBox(_items.Count - 1);
                 }
                 else
                 {
+                    // Редактирование существующего
                     _currentItem.Name = name;
                     _currentItem.Info = info;
                     _currentItem.Cost = cost;
+                    _currentItem.Category = category;
                     UpdateListBox(ItemsListBox.SelectedIndex);
                 }
 
@@ -98,24 +166,32 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch (ArgumentException ex)
             {
+                // Подсветка по тексту исключения из класса
                 if (ex.Message.Contains(nameof(Item.Name)))
                     NameTextBox.BackColor = Color.Red;
                 if (ex.Message.Contains(nameof(Item.Info)))
                     InfoTextBox.BackColor = Color.Red;
-                if (ex.Message.Contains(nameof(Item.Cost)))
+                if (ex.Message.Contains("Стоимость"))
                     CostTextBox.BackColor = Color.Red;
 
                 MessageBox.Show(ex.Message, "Ошибка валидации",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            catch (Exception ex)
+            {
+                // Ловим всё остальное, чтобы программа не падала
+                MessageBox.Show($"{ex.GetType().Name}: {ex.Message}\n\n{ex.StackTrace}",
+                    "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
+
         /// <summary>
-        /// Обработчик нажатия кнопки удаления товара.
+        /// Обработчик нажатия кнопки <c>Remove</c>.
         /// Удаляет выбранный товар из списка.
         /// </summary>
         /// <param name="sender">Источник события.</param>
         /// <param name="e">Аргументы события.</param>
-        private void RemoveButton_Click(Object sender, EventArgs e)
+        private void RemoveButton_Click(object sender, EventArgs e)
         {
             int index = ItemsListBox.SelectedIndex;
             if (index == -1)
@@ -129,27 +205,10 @@ namespace ObjectOrientedPractics.View.Tabs
             UpdateListBox();
             ClearInputs();
         }
-        /// <summary>
-        /// Очищает поля ввода и сбрасывает состояние редактирования.
-        /// </summary>
-        private void ClearInputs()
-        {
-            IdTextBox.Clear();
-            CostTextBox.Clear();
-            NameTextBox.Clear();
-            InfoTextBox.Clear();
 
-            IdTextBox.BackColor = Color.White;
-            CostTextBox.BackColor = Color.White;
-            NameTextBox.BackColor = Color.White;
-            InfoTextBox.BackColor = Color.White;
-
-            ItemsListBox.SelectedIndex = -1;
-            _currentItem = null;
-        }
         /// <summary>
-        /// Обработчик изменения выбранного элемента в списке товаров.
-        /// Загружает данные выбранного товара в поля ввода для редактирования.
+        /// Обработчик смены выбранного элемента в списке товаров.
+        /// Заполняет поля ввода данными выбранного товара.
         /// </summary>
         /// <param name="sender">Источник события.</param>
         /// <param name="e">Аргументы события.</param>
@@ -168,9 +227,29 @@ namespace ObjectOrientedPractics.View.Tabs
             InfoTextBox.Text = _currentItem.Info;
             CostTextBox.Text = _currentItem.Cost.ToString();
 
+            // Синхронизируем ComboBox с категорией выбранного товара
+            CategoryComboBox.SelectedItem = _currentItem.Category;
+
+            // Сброс подсветки
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
+        }
+
+        /// <summary>
+        /// Обработчик изменения выбранной категории товара.
+        /// Присваивает выбранную категорию текущему товару.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события.</param>
+        private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_currentItem == null)
+            {
+                return;
+            }
+
+            _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
         }
     }
 }

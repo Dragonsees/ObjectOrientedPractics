@@ -10,25 +10,33 @@ namespace ObjectOrientedPractics.Services
     public static class ValueValidator
     {
         /// <summary>
-        /// Проверяет, что строка не является пустой или <c>null</c>,
-        /// и что её длина не превышает заданное максимальное значение.
+        /// <summary>
+        /// Проверяет наличие символов и их колличество.
         /// </summary>
         /// <param name="value">Проверяемая строка.</param>
-        /// <param name="maxLenght">Максимально допустимая длина строки.</param>
-        /// <param name="propertyName">
-        /// Имя свойства, для которого выполняется проверка
-        /// (используется в сообщении об ошибке).
-        /// </param>
-        /// <exception cref="ArgumentNullException">
-        /// Выбрасывается, если <paramref name="value"/> равно <c>null</c>,
-        /// является пустой строкой или его длина превышает <paramref name="maxLenght"/>.
-        /// </exception>
-        public static void AssertStringOnLenght(string value, int maxLenght, string propertyName)
+        /// <param name="maxLength">Максимальная длина строки.</param>
+        /// <param name="propertyName">Имя или свойство параметра, которое выводится в сообщении об ошибке.</param>
+        /// <exception cref="ArgumentNullException"></exception>
+        public static void AssertStringOnLength(string value, int maxLength, string propertyName)
         {
-            if (string.IsNullOrEmpty(value) || value.Length > maxLenght)
+            if (string.IsNullOrEmpty(value) || value.Length > maxLength)
             {
-                throw new ArgumentNullException($"{propertyName} должно быть меньше {maxLenght}");
+                throw new ArgumentNullException($"{propertyName} должно быть меньше {maxLength}!");
             }
+        }
+
+        /// <summary>
+        /// Проверяет, что целое число находится в заданном диапазоне.
+        /// </summary>
+        /// <param name="value">Проверяемое число.</param>
+        /// <param name="min">Минимальное допустимое значение.</param>
+        /// <param name="max">Максимальное допустимое значение.</param>
+        /// <param name="propertyName">Имя или свойство параметра, которое выводится в сообщении об ошибке.</param>
+        /// <exception cref="ArgumentException">Выбрасывается, если значение выходит за пределы диапазона.</exception>
+        public static void AssertIntOnRange(int value, int min, int max, string propertyName)
+        {
+            if (value < min || value > max)
+                throw new ArgumentException($"{propertyName} должен быть в диапазоне от {min} до {max}.");
         }
     }
 }

@@ -21,7 +21,35 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Адрес клиента.
         /// </summary>
-        private string _address;
+        private Address _address;
+        private Cart _cart;
+        private List<Order> _orders;
+        /// <summary>
+        /// Возвращает и задаёт значение, является ли покупатель приоритетным.
+        /// </summary>
+        public bool IsPriority { get; set; }
+
+        public Cart Cart
+        {
+            get { return _cart; }
+            set { _cart = value; }
+        }
+
+        public List<Order> Orders
+        {
+            get { return _orders; }
+            set { _orders = value; }
+        }
+        
+        /// <summary>
+        /// Возвращает и задаёт адрес покупателя.
+        /// </summary>
+        public Address Address
+        {
+            get { return _address; }
+            set { _address = value; }
+        }
+
         /// <summary>
         /// Возвращает уникальный идентификатор клиента.
         /// </summary>
@@ -40,39 +68,25 @@ namespace ObjectOrientedPractics.Model
             get { return _fullname; }
             set
             {
-                ValueValidator.AssertStringOnLenght(value, 200, nameof(FullName));
+                ValueValidator.AssertStringOnLength(value, 200, nameof(FullName));
                 _fullname = value;
             }
         }
-        /// <summary>
-        /// Возвращает или задаёт адрес клиента.
-        /// </summary>
-        /// <value>Адрес клиента. Максимальная длина — 500 символов.</value>
-        /// <exception cref="ArgumentException">
-        /// Выбрасывается, если значение не удовлетворяет требованиям валидации
-        /// (например, превышает 500 символов или равно null).
-        /// </exception>
-        public string Address
-        {
-            get { return _address; }
-            set
-            {
-                ValueValidator.AssertStringOnLenght(value, 500, nameof(Address));
-                _address = value;
-            }
-        }
+
         /// <summary>
         /// Инициализирует новый экземпляр класса <see cref="Customer"/>.
         /// </summary>
         /// <param name="fullname">Полное имя клиента. Максимальная длина — 200 символов.</param>
-        /// <param name="address">Адрес клиента. Максимальная длина — 500 символов.</param>
+        /// <param name="address">Адрес клиента.</param>
         /// <exception cref="ArgumentException">
         /// Выбрасывается, если <paramref name="fullname"/> или <paramref name="address"/>
-        /// не проходят валидацию длины или равны null.
+        /// не проходят валидацию.
         /// </exception>
-        public Customer(string fullname, string address)
+        public Customer(string fullname, Address address)
         {
             FullName = fullname;
+            Cart = new Cart();
+            Orders = new List<Order>();
             Address = address;
             _id = IdGenerator.GetNextCustomerId();
         }

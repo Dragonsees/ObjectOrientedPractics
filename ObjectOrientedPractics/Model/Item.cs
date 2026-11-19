@@ -1,78 +1,71 @@
 ﻿using ObjectOrientedPractics.Services;
 using System;
 using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
+using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace ObjectOrientedPractics.Model
 {
     /// <summary>
-    /// Представляет товар с уникальным идентификатором, названием, описанием и стоимостью.
+    /// Предоставляет информацию о товаре:
+    /// id, название товара, информация о нём, стоимость.
     /// </summary>
     public class Item
     {
         /// <summary>
-        /// Уникальный идентификатор товара.
+        /// Уникальный id товара.
         /// </summary>
         private readonly int _id;
         /// <summary>
-        /// Название товара
+        /// Уникальное имя товара.
         /// </summary>
         private string _name;
         /// <summary>
-        /// описание товара
+        /// Уникальная информация о товаре.
         /// </summary>
         private string _info;
         /// <summary>
-        /// Цена товара
+        /// Уникальная стоимость товара.
         /// </summary>
         private double _cost;
         /// <summary>
-        /// Возвращает уникальный идентификатор товара.
+        /// Возращает id товара.
         /// </summary>
-        /// <value>Уникальный идентификатор, присвоенный при создании экземпляра.</value>
-        public int Id { get { return _id; } }
+        public int Id
+        {
+            get { return _id; }
+        }
         /// <summary>
-        /// Возвращает или задаёт название товара.
+        /// Возращает и задаёт название товара.
+        /// Должно быть непустым и длина не больше 200 символов.
         /// </summary>
-        /// <value>Название товара. Максимальная длина — 200 символов.</value>
-        /// <exception cref="ArgumentException">
-        /// Выбрасывается, если значение не удовлетворяет требованиям валидации
-        /// (например, превышает 200 символов или равно null).
-        /// </exception>
-        public string Name 
-        { 
-            get { return _name; } 
-            set 
+        public string Name
+        {
+            get { return _name; }
+            set
             {
-                ValueValidator.AssertStringOnLenght(value, 200, nameof(Name));
+                ValueValidator.AssertStringOnLength(value, 200, nameof(Name));
                 _name = value;
             }
         }
         /// <summary>
-        /// Возвращает или задаёт описание товара.
+        /// Возращает и задаёт информацию о товаре.
+        /// Должно быть непустым и длина должна быть не больше 1000 символов.
         /// </summary>
-        /// <value>Описание товара. Максимальная длина — 1000 символов.</value>
-        /// <exception cref="ArgumentException">
-        /// Выбрасывается, если значение не удовлетворяет требованиям валидации
-        /// (например, превышает 1000 символов или равно null).
-        /// </exception>
         public string Info
         {
             get { return _info; }
             set
             {
-                ValueValidator.AssertStringOnLenght(value, 1000, nameof(Info));
+                ValueValidator.AssertStringOnLength(value, 1000, nameof(Info));
                 _info = value;
             }
         }
         /// <summary>
-        /// Возвращает или задаёт стоимость товара.
+        /// Возращает и задаёт стоимость товара.
+        /// Должно быть не меньше 0 и не больше 100000.
         /// </summary>
-        /// <value>Стоимость товара. Допустимый диапазон: от 0 до 100000.</value>
-        /// <exception cref="ArgumentException">
-        /// Выбрасывается, если значение меньше 0 или больше 100000.
-        /// </exception>
         public double Cost
         {
             get { return _cost; }
@@ -80,26 +73,29 @@ namespace ObjectOrientedPractics.Model
             {
                 if (value < 0 || value > 100000)
                 {
-                    throw new ArgumentException("Стоимость должна быть от 0 до 100000");
+                    throw new ArgumentException("Стоимость должна быть в диапазоне от 0 до 100 000!");
                 }
                 _cost = value;
             }
         }
         /// <summary>
-        /// Инициализирует новый экземпляр класса <see cref="Item"/>.
+        /// Возвращает и задаёт категорию товара.
         /// </summary>
-        /// <param name="name">Название товара. Максимальная длина — 200 символов.</param>
-        /// <param name="info">Описание товара. Максимальная длина — 1000 символов.</param>
-        /// <param name="cost">Стоимость товара. Допустимый диапазон: от 0 до 100000.</param>
-        /// <exception cref="ArgumentException">
-        /// Выбрасывается, если <paramref name="name"/> или <paramref name="info"/>
-        /// не проходят валидацию длины, либо <paramref name="cost"/> выходит за допустимый диапазон.
-        /// </exception>
-        public Item(string name, string info, double cost)
+        public Category Category { get; set; }
+
+        /// <summary>
+        /// Создаёт экземпляр класса <see cref="Item"/>.
+        /// </summary>
+        /// <param name="name">Название товара.</param>
+        /// <param name="info">Описание товара.</param>
+        /// <param name="cost">Стоимость товара.</param>
+        /// <param name="category">Категория товара.</param>
+        public Item(string name, string info, double cost, Category category)
         {
             Name = name;
             Info = info;
             Cost = cost;
+            Category = category;
             _id = IdGenerator.GetNexItemtId();
         }
     }

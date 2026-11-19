@@ -37,14 +37,15 @@
             RemoveButton = new Button();
             tableLayoutPanel3 = new TableLayoutPanel();
             panel2 = new Panel();
-            AddressTextBox = new TextBox();
+            AddressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
             FullNameTextBox = new TextBox();
             IDTextBox = new TextBox();
             label5 = new Label();
-            label4 = new Label();
             label3 = new Label();
             label2 = new Label();
             panel3 = new Panel();
+            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            IsPriorityCheckBox = new CheckBox();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
@@ -135,7 +136,6 @@
             RemoveButton.TabIndex = 1;
             RemoveButton.Text = "Remove";
             RemoveButton.UseVisualStyleBackColor = true;
-            RemoveButton.Click += RemoveButtonClick;
             // 
             // tableLayoutPanel3
             // 
@@ -148,34 +148,32 @@
             tableLayoutPanel3.Location = new Point(323, 3);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.RowCount = 2;
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 40.9090919F));
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 59.0909081F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 53.3670044F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 46.6329956F));
             tableLayoutPanel3.Size = new Size(474, 594);
             tableLayoutPanel3.TabIndex = 1;
             // 
             // panel2
             // 
-            panel2.Controls.Add(AddressTextBox);
+            panel2.Controls.Add(IsPriorityCheckBox);
+            panel2.Controls.Add(AddressControl);
             panel2.Controls.Add(FullNameTextBox);
             panel2.Controls.Add(IDTextBox);
             panel2.Controls.Add(label5);
-            panel2.Controls.Add(label4);
             panel2.Controls.Add(label3);
             panel2.Controls.Add(label2);
             panel2.Dock = DockStyle.Fill;
             panel2.Location = new Point(3, 3);
             panel2.Name = "panel2";
-            panel2.Size = new Size(468, 237);
+            panel2.Size = new Size(468, 311);
             panel2.TabIndex = 0;
             // 
-            // AddressTextBox
+            // AddressControl
             // 
-            AddressTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            AddressTextBox.Location = new Point(75, 98);
-            AddressTextBox.Multiline = true;
-            AddressTextBox.Name = "AddressTextBox";
-            AddressTextBox.Size = new Size(379, 127);
-            AddressTextBox.TabIndex = 6;
+            AddressControl.Location = new Point(7, 119);
+            AddressControl.Name = "AddressControl";
+            AddressControl.Size = new Size(447, 189);
+            AddressControl.TabIndex = 6;
             // 
             // FullNameTextBox
             // 
@@ -203,15 +201,6 @@
             label5.TabIndex = 3;
             label5.Text = "Selected Customer";
             // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(7, 98);
-            label4.Name = "label4";
-            label4.Size = new Size(52, 15);
-            label4.TabIndex = 2;
-            label4.Text = "Address:";
-            // 
             // label3
             // 
             label3.AutoSize = true;
@@ -233,10 +222,20 @@
             // panel3
             // 
             panel3.Dock = DockStyle.Fill;
-            panel3.Location = new Point(3, 246);
+            panel3.Location = new Point(3, 320);
             panel3.Name = "panel3";
-            panel3.Size = new Size(468, 345);
+            panel3.Size = new Size(468, 271);
             panel3.TabIndex = 1;
+            // 
+            // IsPriorityCheckBox
+            // 
+            IsPriorityCheckBox.AutoSize = true;
+            IsPriorityCheckBox.Location = new Point(7, 105);
+            IsPriorityCheckBox.Name = "IsPriorityCheckBox";
+            IsPriorityCheckBox.Size = new Size(75, 19);
+            IsPriorityCheckBox.TabIndex = 7;
+            IsPriorityCheckBox.Text = "Is Priority";
+            IsPriorityCheckBox.UseVisualStyleBackColor = true;
             // 
             // CustomersTab
             // 
@@ -265,14 +264,15 @@
         private ListBox CustomersListBox;
         private Panel panel2;
         private Label label5;
-        private Label label4;
         private Label label3;
         private Label label2;
         private Panel panel3;
-        private TextBox AddressTextBox;
         private TextBox FullNameTextBox;
         private TextBox IDTextBox;
         private Button AddButton;
         private Button RemoveButton;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
+        private Controls.AddressControl AddressControl;
+        private CheckBox IsPriorityCheckBox;
     }
 }
