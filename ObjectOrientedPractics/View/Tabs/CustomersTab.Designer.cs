@@ -37,6 +37,7 @@
             RemoveButton = new Button();
             tableLayoutPanel3 = new TableLayoutPanel();
             panel2 = new Panel();
+            IsPriorityCheckBox = new CheckBox();
             AddressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
             FullNameTextBox = new TextBox();
             IDTextBox = new TextBox();
@@ -44,13 +45,17 @@
             label3 = new Label();
             label2 = new Label();
             panel3 = new Panel();
+            RemoveDiscountButton = new Button();
+            AddDiscountButton = new Button();
+            label4 = new Label();
+            DiscountsListBox = new ListBox();
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            IsPriorityCheckBox = new CheckBox();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
             panel2.SuspendLayout();
+            panel3.SuspendLayout();
             SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -168,6 +173,16 @@
             panel2.Size = new Size(468, 311);
             panel2.TabIndex = 0;
             // 
+            // IsPriorityCheckBox
+            // 
+            IsPriorityCheckBox.AutoSize = true;
+            IsPriorityCheckBox.Location = new Point(7, 105);
+            IsPriorityCheckBox.Name = "IsPriorityCheckBox";
+            IsPriorityCheckBox.Size = new Size(75, 19);
+            IsPriorityCheckBox.TabIndex = 7;
+            IsPriorityCheckBox.Text = "Is Priority";
+            IsPriorityCheckBox.UseVisualStyleBackColor = true;
+            // 
             // AddressControl
             // 
             AddressControl.Location = new Point(7, 119);
@@ -221,21 +236,53 @@
             // 
             // panel3
             // 
+            panel3.Controls.Add(RemoveDiscountButton);
+            panel3.Controls.Add(AddDiscountButton);
+            panel3.Controls.Add(label4);
+            panel3.Controls.Add(DiscountsListBox);
             panel3.Dock = DockStyle.Fill;
             panel3.Location = new Point(3, 320);
             panel3.Name = "panel3";
             panel3.Size = new Size(468, 271);
             panel3.TabIndex = 1;
             // 
-            // IsPriorityCheckBox
+            // RemoveDiscountButton
             // 
-            IsPriorityCheckBox.AutoSize = true;
-            IsPriorityCheckBox.Location = new Point(7, 105);
-            IsPriorityCheckBox.Name = "IsPriorityCheckBox";
-            IsPriorityCheckBox.Size = new Size(75, 19);
-            IsPriorityCheckBox.TabIndex = 7;
-            IsPriorityCheckBox.Text = "Is Priority";
-            IsPriorityCheckBox.UseVisualStyleBackColor = true;
+            RemoveDiscountButton.Location = new Point(353, 120);
+            RemoveDiscountButton.Name = "RemoveDiscountButton";
+            RemoveDiscountButton.Size = new Size(75, 34);
+            RemoveDiscountButton.TabIndex = 3;
+            RemoveDiscountButton.Text = "Remove";
+            RemoveDiscountButton.UseVisualStyleBackColor = true;
+            RemoveDiscountButton.Click += RemoveDiscountButton_Click;
+            // 
+            // AddDiscountButton
+            // 
+            AddDiscountButton.Location = new Point(351, 55);
+            AddDiscountButton.Name = "AddDiscountButton";
+            AddDiscountButton.Size = new Size(77, 34);
+            AddDiscountButton.TabIndex = 2;
+            AddDiscountButton.Text = "Add";
+            AddDiscountButton.UseVisualStyleBackColor = true;
+            AddDiscountButton.Click += AddDiscountButton_Click;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label4.Location = new Point(7, 24);
+            label4.Name = "label4";
+            label4.Size = new Size(61, 15);
+            label4.TabIndex = 1;
+            label4.Text = "Discounts";
+            // 
+            // DiscountsListBox
+            // 
+            DiscountsListBox.FormattingEnabled = true;
+            DiscountsListBox.Location = new Point(3, 42);
+            DiscountsListBox.Name = "DiscountsListBox";
+            DiscountsListBox.Size = new Size(309, 229);
+            DiscountsListBox.TabIndex = 0;
             // 
             // CustomersTab
             // 
@@ -251,6 +298,8 @@
             tableLayoutPanel3.ResumeLayout(false);
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -274,5 +323,9 @@
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private Controls.AddressControl AddressControl;
         private CheckBox IsPriorityCheckBox;
+        private ListBox DiscountsListBox;
+        private Label label4;
+        private Button AddDiscountButton;
+        private Button RemoveDiscountButton;
     }
 }

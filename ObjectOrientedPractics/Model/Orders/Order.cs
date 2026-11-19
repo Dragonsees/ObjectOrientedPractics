@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Services;
 
-namespace ObjectOrientedPractics.Model
+namespace ObjectOrientedPractics.Model.Orders
 {
     /// <summary>
     /// Хранит данные о заказе.
@@ -13,6 +14,17 @@ namespace ObjectOrientedPractics.Model
         private readonly DateTime _date;
         private Address _address;
         private List<Item> _items;
+        /// <summary>
+        /// Размер примененной скидки.
+        /// </summary>
+        public double DiscountAmount { get; set; }
+        /// <summary>
+        /// Конечная стоимость заказа (с учетом скидки).
+        /// </summary>
+        public double Total
+        {
+            get { return Amount - DiscountAmount; }
+        }
 
         /// <summary>Возвращает Id заказа.</summary>
         public int Id { get { return _id; } }
@@ -54,11 +66,11 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         public Order()
         {
-            _id = IdGenerator.GetNextOrderId();
             _date = DateTime.Now;
             _address = new Address();
             _items = new List<Item>();
             Status = OrderStatus.New;
+            _id = IdGenerator.GetNextOrderId();
         }
     }
 }

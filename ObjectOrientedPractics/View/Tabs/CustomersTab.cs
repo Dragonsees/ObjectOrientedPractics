@@ -1,5 +1,8 @@
 ﻿using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Discounts;
+using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.View.Controls;
+using ObjectOrientedPractics.View.Forms;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -50,13 +53,14 @@ namespace ObjectOrientedPractics.View.Tabs
         /// </summary>
         /// <param name="selectedIndex">
         /// Индекс элемента, который нужно выделить после обновления.
-        /// Значение -1< означает, что выделять ничего не нужно.
+        /// Значение -1 означает, что выделять ничего не нужно.
         /// </param>
         private void UpdateListBox(int selectedIndex = -1)
         {
             CustomersListBox.Items.Clear();
             foreach (var customer in _customers)
             {
+                // ИЗМЕНЕНО: Fullname на FullName
                 CustomersListBox.Items.Add($"{customer.Id}: {customer.FullName}");
             }
             if (selectedIndex >= 0 && selectedIndex < CustomersListBox.Items.Count)
@@ -77,6 +81,9 @@ namespace ObjectOrientedPractics.View.Tabs
             FullNameTextBox.Clear();
             AddressControl.Address = new Address();
             IsPriorityCheckBox.Checked = false;
+
+            // ОБЯЗАТЕЛЬНО: Очищаем список скидок на экране
+            DiscountsListBox.Items.Clear();
 
             FullNameTextBox.BackColor = Color.White;
 
@@ -108,6 +115,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 else
                 {
                     // Редактирование существующего
+                    // ИЗМЕНЕНО: Fullname на FullName
                     _currentCustomer.FullName = fullname;
                     _currentCustomer.Address = AddressControl.Address;
                     _currentCustomer.IsPriority = isPriority; // Обновляем флаг
@@ -118,7 +126,8 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch (ArgumentException ex)
             {
-                if (ex.Message.Contains("Fullname"))
+                // ИЗМЕНЕНО: Fullname на FullName
+                if (ex.Message.Contains("FullName"))
                     FullNameTextBox.BackColor = Color.Red;
 
                 MessageBox.Show(ex.Message, "Ошибка валидации",
@@ -132,7 +141,7 @@ namespace ObjectOrientedPractics.View.Tabs
         }
 
         /// <summary>
-        /// Обработчик нажатия кнопки<c>Remove</c>.
+        /// Обработчик нажатия кнопки <c>Remove</c>.
         /// Удаляет выбранного покупателя из списка.
         /// </summary>
         private void RemoveButton_Click(object sender, EventArgs e)
@@ -151,6 +160,76 @@ namespace ObjectOrientedPractics.View.Tabs
         }
 
         /// <summary>
+        /// Обработчик нажатия кнопки добавления скидки.
+        /// </summary>
+        private void AddDiscountButton_Click(object sender, EventArgs e)
+        {
+            if (_currentCustomer == null) return;
+
+            AddDiscountForm form = new AddDiscountForm();
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                // Берем категорию из формы
+                Category selectedCategory = form.SelectedCategory;
+
+                // Создаем скидку и кладем в список покупателя
+                _currentCustomer.Discounts.Add(new PercentDiscount(selectedCategory));
+
+                // Обновляем интерфейс, чтобы новая скидка появилась в ListBox
+                UpdateDiscountsList();
+            }
+        }
+
+        /// <summary>
+        /// Обработчик нажатия кнопки удаления скидки.
+        /// Удаляет выбранную скидку, кроме накопительной.
+        /// </summary>
+        private void RemoveDiscountButton_Click(object sender, EventArgs e)
+        {
+            // 1. Проверяем, выбран ли покупатель
+            if (_currentCustomer == null) return;
+
+            // 2. Проверяем, выбрана ли скидка в списке
+            if (DiscountsListBox.SelectedIndex == -1)
+            {
+                MessageBox.Show("Выберите скидку для удаления.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 3. Проверяем, не пытаемся ли мы удалить накопительную скидку (индекс 0)
+            if (DiscountsListBox.SelectedIndex == 0)
+            {
+                MessageBox.Show("Накопительную скидку удалить нельзя!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 4. Удаляем скидку из списка скидок покупателя по её индексу
+            _currentCustomer.Discounts.RemoveAt(DiscountsListBox.SelectedIndex);
+
+            // 5. Обновляем интерфейс (перерисовываем ListBox)
+            UpdateDiscountsList();
+        }
+
+        /// <summary>
+        /// Обновляет список скидок выбранного покупателя на экране.
+        /// </summary>
+        private void UpdateDiscountsList()
+        {
+            // Очищаем список на экране
+            DiscountsListBox.Items.Clear();
+
+            // Если покупатель не выбран, ничего не выводим
+            if (_currentCustomer == null) return;
+
+            // Проходим по всем скидкам покупателя и добавляем их в ListBox
+            foreach (var discount in _currentCustomer.Discounts)
+            {
+                // Используем свойство Info (полиморфизм!)
+                DiscountsListBox.Items.Add(discount.Info);
+            }
+        }
+
+        /// <summary>
         /// Обработчик смены выбранного элемента в списке покупателей.
         /// Заполняет поля ввода данными выбранного покупателя.
         /// </summary>
@@ -165,9 +244,15 @@ namespace ObjectOrientedPractics.View.Tabs
             _currentCustomer = _customers[index];
 
             IDTextBox.Text = _currentCustomer.Id.ToString();
+
+            // ИЗМЕНЕНО: Fullname на FullName
             FullNameTextBox.Text = _currentCustomer.FullName;
+
             AddressControl.Address = _currentCustomer.Address;
             IsPriorityCheckBox.Checked = _currentCustomer.IsPriority;
+
+            // Вызываем метод обновления списка скидок вместо дублирования кода
+            UpdateDiscountsList();
 
             FullNameTextBox.BackColor = Color.White;
         }

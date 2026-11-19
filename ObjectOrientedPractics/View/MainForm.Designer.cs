@@ -34,7 +34,7 @@
             tabPage2 = new TabPage();
             CustomersTab = new ObjectOrientedPractics.View.Tabs.CustomersTab();
             CartsTabPage = new TabPage();
-            CartsTab = new ObjectOrientedPractics.View.Controls.CartsTab();
+            CartsTab = new ObjectOrientedPractics.View.Tabs.CartsTab();
             OrdersTabPage = new TabPage();
             OrdersTab = new ObjectOrientedPractics.View.Tabs.OrdersTab();
             tabPage3 = new TabPage();
@@ -182,7 +182,7 @@
         private View.Tabs.CustomersTab CustomersTab;
         private TabPage CartsTabPage;
         private TabPage OrdersTabPage;
-        private View.Controls.CartsTab CartsTab;
+        private View.Tabs.CartsTab CartsTab;
         private View.Tabs.OrdersTab OrdersTab;
         private TabPage tabPage3;
         private View.Tabs.PriorityOrdersTab PriorityOrdersTab;

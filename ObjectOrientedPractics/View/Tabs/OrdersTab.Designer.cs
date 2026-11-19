@@ -39,6 +39,8 @@
             Column4 = new DataGridViewTextBoxColumn();
             label1 = new Label();
             panel2 = new Panel();
+            TotalLabel = new Label();
+            label10 = new Label();
             tableLayoutPanel2 = new TableLayoutPanel();
             panel3 = new Panel();
             label4 = new Label();
@@ -57,6 +59,7 @@
             OrderItemsListBox = new ListBox();
             label2 = new Label();
             OrderAddressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
+            Column5 = new DataGridViewTextBoxColumn();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).BeginInit();
@@ -98,7 +101,7 @@
             OrdersDataGridView.AllowUserToDeleteRows = false;
             OrdersDataGridView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             OrdersDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            OrdersDataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, Created, Column1, Column2, Column3, Column4 });
+            OrdersDataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, Created, Column1, Column2, Column3, Column4, Column5 });
             OrdersDataGridView.Location = new Point(3, 30);
             OrdersDataGridView.Name = "OrdersDataGridView";
             OrdersDataGridView.ReadOnly = true;
@@ -153,6 +156,8 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(TotalLabel);
+            panel2.Controls.Add(label10);
             panel2.Controls.Add(tableLayoutPanel2);
             panel2.Controls.Add(AmountLabel);
             panel2.Controls.Add(label3);
@@ -164,6 +169,26 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(474, 594);
             panel2.TabIndex = 1;
+            // 
+            // TotalLabel
+            // 
+            TotalLabel.AutoSize = true;
+            TotalLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            TotalLabel.Location = new Point(382, 563);
+            TotalLabel.Name = "TotalLabel";
+            TotalLabel.Size = new Size(47, 15);
+            TotalLabel.TabIndex = 14;
+            TotalLabel.Text = "label11";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label10.Location = new Point(389, 540);
+            label10.Name = "label10";
+            label10.Size = new Size(37, 15);
+            label10.TabIndex = 13;
+            label10.Text = "Total:";
             // 
             // tableLayoutPanel2
             // 
@@ -298,7 +323,7 @@
             // 
             AmountLabel.AutoSize = true;
             AmountLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            AmountLabel.Location = new Point(390, 565);
+            AmountLabel.Location = new Point(300, 564);
             AmountLabel.Name = "AmountLabel";
             AmountLabel.Size = new Size(40, 15);
             AmountLabel.TabIndex = 4;
@@ -308,7 +333,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label3.Location = new Point(390, 540);
+            label3.Location = new Point(300, 540);
             label3.Name = "label3";
             label3.Size = new Size(55, 15);
             label3.TabIndex = 3;
@@ -340,6 +365,12 @@
             OrderAddressControl.Name = "OrderAddressControl";
             OrderAddressControl.Size = new Size(468, 196);
             OrderAddressControl.TabIndex = 0;
+            // 
+            // Column5
+            // 
+            Column5.HeaderText = "Total";
+            Column5.Name = "Column5";
+            Column5.ReadOnly = true;
             // 
             // OrdersTab
             // 
@@ -393,5 +424,8 @@
         private ComboBox DeliveryTimeComboBox;
         private Label label8;
         private Label label9;
+        private Label label10;
+        private Label TotalLabel;
+        private DataGridViewTextBoxColumn Column5;
     }
 }

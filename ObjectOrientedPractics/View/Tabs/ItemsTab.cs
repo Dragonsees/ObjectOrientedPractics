@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Windows.Forms;
 using ObjectOrientedPractics.Model;
 using System.ComponentModel;
+using ObjectOrientedPractics.Model.Enums;
 
 namespace ObjectOrientedPractics.View.Tabs
 {

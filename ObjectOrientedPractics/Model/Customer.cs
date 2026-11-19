@@ -1,4 +1,6 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractics.Model.Discounts;
+using ObjectOrientedPractics.Model.Orders;
+using ObjectOrientedPractics.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -24,6 +26,8 @@ namespace ObjectOrientedPractics.Model
         private Address _address;
         private Cart _cart;
         private List<Order> _orders;
+
+        public List<IDiscount> Discounts { get; set; }
         /// <summary>
         /// Возвращает и задаёт значение, является ли покупатель приоритетным.
         /// </summary>
@@ -88,6 +92,8 @@ namespace ObjectOrientedPractics.Model
             Cart = new Cart();
             Orders = new List<Order>();
             Address = address;
+            Discounts = new List<IDiscount>();
+            Discounts.Add(new PointsDiscount());
             _id = IdGenerator.GetNextCustomerId();
         }
     }
