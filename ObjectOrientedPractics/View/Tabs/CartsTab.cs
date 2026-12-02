@@ -208,7 +208,6 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 if (DiscountsCheckedListBox.GetItemChecked(i))
                 {
-                    // Полиморфизм: если товаров нет, Calculate вернет 0, но скидка не упадет
                     totalDiscount += _currentCustomer.Discounts[i].Calculate(_currentCustomer.Cart.Items);
                 }
             }
