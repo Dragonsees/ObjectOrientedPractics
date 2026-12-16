@@ -19,9 +19,9 @@ namespace ObjectOrientedPractics.Services
         /// <exception cref="ArgumentNullException"></exception>
         public static void AssertStringOnLength(string value, int maxLength, string propertyName)
         {
-            if (string.IsNullOrEmpty(value) || value.Length > maxLength)
+            if (value == null || value.Length > maxLength)
             {
-                throw new ArgumentNullException($"{propertyName} должно быть меньше {maxLength}!");
+                throw new ArgumentException($"{propertyName} должно быть меньше {maxLength}!");
             }
         }
 

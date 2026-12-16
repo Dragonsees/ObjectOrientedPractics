@@ -37,8 +37,8 @@
             label1 = new Label();
             ItemsListBox = new ListBox();
             tableLayoutPanel2 = new TableLayoutPanel();
-            AddButten = new Button();
-            RemoveButten = new Button();
+            AddButton = new Button();
+            RemoveButton = new Button();
             panel2 = new Panel();
             CategoryComboBox = new ComboBox();
             label7 = new Label();
@@ -149,8 +149,8 @@
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel2.Controls.Add(AddButten, 0, 0);
-            tableLayoutPanel2.Controls.Add(RemoveButten, 1, 0);
+            tableLayoutPanel2.Controls.Add(AddButton, 0, 0);
+            tableLayoutPanel2.Controls.Add(RemoveButton, 1, 0);
             tableLayoutPanel2.Location = new Point(0, 526);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 1;
@@ -159,27 +159,27 @@
             tableLayoutPanel2.Size = new Size(314, 68);
             tableLayoutPanel2.TabIndex = 0;
             // 
-            // AddButten
+            // AddButton
             // 
-            AddButten.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            AddButten.Location = new Point(3, 3);
-            AddButten.Name = "AddButten";
-            AddButten.Size = new Size(98, 62);
-            AddButten.TabIndex = 0;
-            AddButten.Text = "Add";
-            AddButten.UseVisualStyleBackColor = true;
-            AddButten.Click += AddButton_Click;
+            AddButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            AddButton.Location = new Point(3, 3);
+            AddButton.Name = "AddButton";
+            AddButton.Size = new Size(98, 62);
+            AddButton.TabIndex = 0;
+            AddButton.Text = "Add";
+            AddButton.UseVisualStyleBackColor = true;
+            AddButton.Click += AddButton_Click;
             // 
-            // RemoveButten
+            // RemoveButton
             // 
-            RemoveButten.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            RemoveButten.Location = new Point(107, 3);
-            RemoveButten.Name = "RemoveButten";
-            RemoveButten.Size = new Size(98, 62);
-            RemoveButten.TabIndex = 1;
-            RemoveButten.Text = "Remove";
-            RemoveButten.UseVisualStyleBackColor = true;
-            RemoveButten.Click += RemoveButton_Click;
+            RemoveButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            RemoveButton.Location = new Point(107, 3);
+            RemoveButton.Name = "RemoveButton";
+            RemoveButton.Size = new Size(98, 62);
+            RemoveButton.TabIndex = 1;
+            RemoveButton.Text = "Remove";
+            RemoveButton.UseVisualStyleBackColor = true;
+            RemoveButton.Click += RemoveButton_Click;
             // 
             // panel2
             // 
@@ -321,8 +321,8 @@
         private TableLayoutPanel tableLayoutPanel2;
         private Panel panel2;
         private Label label1;
-        private Button AddButten;
-        private Button RemoveButten;
+        private Button AddButton;
+        private Button RemoveButton;
         private TextBox InfoTextBox;
         private TextBox NameTextBox;
         private TextBox CostTextBox;

@@ -19,6 +19,14 @@ namespace ObjectOrientedPractics.View.Tabs
         private List<Item> _displayedItems = new List<Item>();
         private Item _currentItem = null;
 
+        /// <summary>
+        /// Событие изменения списка товаров (добавление, удаление, редактирование).
+        /// </summary>
+        public event EventHandler ItemsChanged;
+
+        /// <summary>
+        /// Возвращает и задаёт полный список товаров вкладки.
+        /// </summary>
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public List<Item> Items
         {
@@ -44,30 +52,36 @@ namespace ObjectOrientedPractics.View.Tabs
             });
             SortComboBox.SelectedIndex = 0;
 
-            // Привязка событий
             FindTextBox.TextChanged += FindTextBox_TextChanged;
             SortComboBox.SelectedIndexChanged += SortComboBox_SelectedIndexChanged;
-
+            ItemsListBox.SelectedIndexChanged += ItemsListBox_SelectedIndexChanged;
+            AddButton.Click += AddButton_Click;
+            RemoveButton.Click += RemoveButton_Click;
+            CategoryComboBox.SelectedIndexChanged += CategoryComboBox_SelectedIndexChanged;
         }
 
         private void UpdateDisplayedItems()
         {
             if (_items == null) return;
 
-            // 1. ФИЛЬТРАЦИЯ
             string searchText = FindTextBox.Text;
 
             List<Item> filtered = DataTools.Filter(_items, item =>
                 string.IsNullOrWhiteSpace(searchText) ||
                 (item.Name != null && item.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)));
 
-            // 2. СОРТИРОВКА
             if (SortComboBox.SelectedIndex == 1)
+            {
                 _displayedItems = DataTools.Sort(filtered, DataTools.CompareByCostAsc);
+            }
             else if (SortComboBox.SelectedIndex == 2)
+            {
                 _displayedItems = DataTools.Sort(filtered, DataTools.CompareByCostDesc);
+            }
             else
+            {
                 _displayedItems = DataTools.Sort(filtered, DataTools.CompareByNameAsc);
+            }
 
             UpdateListBox();
         }
@@ -105,7 +119,6 @@ namespace ObjectOrientedPractics.View.Tabs
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
 
-            // ЖЕЛЕЗНАЯ ПРОВЕРКА НА ПУСТОТУ
             if (string.IsNullOrWhiteSpace(CostTextBox.Text))
             {
                 CostTextBox.BackColor = Color.Red;
@@ -152,8 +165,8 @@ namespace ObjectOrientedPractics.View.Tabs
                 UpdateDisplayedItems();
                 ClearInputs();
 
-                // ДЛЯ ОТЛАДКИ: Покажет, что код дошел до конца
-                MessageBox.Show("Товар успешно сохранен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // Зажигаем событие изменения списка товаров
+                ItemsChanged?.Invoke(this, EventArgs.Empty);
             }
             catch (ArgumentException ex)
             {
@@ -162,10 +175,6 @@ namespace ObjectOrientedPractics.View.Tabs
                 if (ex.Message.Contains("Стоимость")) CostTextBox.BackColor = Color.Red;
 
                 MessageBox.Show(ex.Message, "Ошибка валидации", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Неизвестная ошибка: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -183,6 +192,9 @@ namespace ObjectOrientedPractics.View.Tabs
 
             UpdateDisplayedItems();
             ClearInputs();
+
+            // Зажигаем событие после удаления
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void ItemsListBox_SelectedIndexChanged(object sender, EventArgs e)
